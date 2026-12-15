@@ -1,15 +1,14 @@
 ## shared-palette-and-theme (plan unify-slide-style-kit), cram2/krrollywood#8 (draft)
 
 Plan:
-- Colour fields are krrood_image Color only (user's request); DeckColor is gone.
-- What the deck lays out itself is built from Deck.theme (VideoTheme.uni_bremen()) and Deck.palette (DeckPalette); author-made elements default to Uni Bremen colours (user chose this).
-- VideoTheme gains alert and SyntaxColors.comment; neutral/dark unchanged.
+- theme.Theme shared by VideoTheme and deck.style.DeckTheme; Deck takes a DeckTheme (review).
+- PredefinedVideoTheme (NEUTRAL, DARK, UNI_BREMEN) and PredefinedDeckTheme (UNI_BREMEN) enums (review).
+- Colour fields are Color only; deck parts built from the theme; author-made elements default to Uni Bremen.
 
 Done:
-- 05f0763 + 30b2569: theme, palette, review fix (.pptx page colour); CI passed at 30b2569.
-- 8d9128c (CI passed): Color-only fields, parts built from the theme; 267 tests pass, krrood check clean; example deck identical .pptx XML and PDF pages to main 5cf69ad. PR description rewritten.
+- f0d8913: Theme/DeckTheme, enums, README and skill; 268 tests pass, krrood check clean; example deck identical .pptx XML and PDF pages to main 5cf69ad. Replied on both review threads; PR description rewritten.
 
 Next:
-
-- Open for the user: palettes for the neutral/dark themes (review finding, not fixed).
+- CI on f0d8913.
+- Open for the user: predefined NEUTRAL/DARK deck themes, here or later.
 - The user's review. Stays a draft until they mark it ready.
