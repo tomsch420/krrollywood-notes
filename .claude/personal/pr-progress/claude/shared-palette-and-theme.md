@@ -1,14 +1,12 @@
 ## shared-palette-and-theme (plan unify-slide-style-kit), cram2/krrollywood#8 (draft)
 
 Plan:
-- Render the example deck on main as the reference (.pptx XML, PDF pages).
-- Tests first: VideoTheme.uni_bremen() + DeckPalette resolve every former deck Color to its hex; a deck in another theme draws in it.
-- VideoTheme gains alert and SyntaxColors.comment (code.py colours comments with it; neutral/dark unchanged).
-- DeckColor roles replace the hex enum; renderers resolve them against Deck.theme and Deck.palette; Formula takes a Color.
-- Compare the example deck with the reference; krrood check; push; code review.
+- DeckColor roles replace deck.style.Color; renderers resolve them against Deck.theme (VideoTheme.uni_bremen() default) and Deck.palette (DeckPalette).
+- VideoTheme gains alert and SyntaxColors.comment; neutral/dark unchanged.
 
 Done:
-- Draft PR #8 open with the design decisions.
+- 05f0763: the change, README, video skill offers uni_bremen; 266 tests pass, krrood check clean; example deck (+formula, to-do, all spans) renders identical .pptx XML and PDF pages to main 5cf69ad.
 
 Next:
-- Reference render, then the tests.
+- Code review (medium --fix) running; commit and push its fixes, then CI.
+- The user's review. Stays a draft until they mark it ready.
