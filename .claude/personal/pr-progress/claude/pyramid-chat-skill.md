@@ -4,7 +4,7 @@ Plan:
 - Marketplace + plugin `krrollywood` (claude-plugin/), skill `pyramid-video` with pyramid-rules.md and example_video.py; tests; README.
 
 Done:
-- All of the plan, pushed at 5d925c9: krrood check clean, 230 tests pass locally; `claude plugin validate` passes (no version on purpose: each commit is an update).
+- All of the plan plus kickoff review fixes, pushed at 35784a4: krrood check clean, 230 tests pass locally; plugin validate passes.
 
 Next:
-- Kickoff review (/code-review medium --fix 6), push its fixes, then CI and the user's review.
+- CI on 35784a4, then the user's review; stays a draft until they mark it ready.
