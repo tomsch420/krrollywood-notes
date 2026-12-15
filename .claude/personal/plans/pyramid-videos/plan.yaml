@@ -1,11 +1,12 @@
 schema_version: 1
 id: pyramid-videos
 title: Videos that communicate by the Minto Pyramid Principle, written by chatting with Claude
-description: >
-  krrollywood videos are communications to other people. This plan models the Minto Pyramid
-  Principle in krrollywood, presents a pyramid as a narrated Storyboard, and ships a Claude
-  skill that builds a pyramid by chatting with its author, so every video becomes one Python
-  file that assembles a pyramid and hands it to krrollywood.
+description: 'krrollywood videos are communications to other people. This plan models the
+  Minto Pyramid Principle in krrollywood, presents a pyramid as a narrated Storyboard, and
+  ships a Claude skill that builds a pyramid by chatting with its author, so every video becomes
+  one Python file that assembles a pyramid and hands it to krrollywood.
+
+  '
 default_repository: cram2/krrollywood
 waves:
 - id: model
@@ -22,46 +23,30 @@ tracks:
   name: Pyramid chat skill
   wave: authoring
 items:
-- id: pyramid-domain-model
-  difficulty: design
-  title: The Minto Pyramid Principle as a domain model in krrollywood
-  track: pyramid
-  status: in progress
-  kind: feature
-  branch: claude/pyramid-domain-model
-  pull_request_number: 4
-  session: Claude Code session 7fe209d8-9612-4824-a2df-d28d7e11ef2e (local)
-  blockers: []
-  depends_on: []
-  notes: 'A krrollywood.pyramid module: an introduction as Situation, Complication, Question
-    and the Answer (the governing thought); the key line answering the question that thought
-    raises; every point''s supporting group either deductive (a chain whose last idea follows
-    from the ones before) or inductive (ideas of one kind under one plural noun, in a stated
-    order: time, structure or degree); leaves carry the evidence a scene can show. Rules the
-    principle sets, such as a group summarised by the point above it, raise exceptions; MECE
-    stays the author''s judgment. No rendering here.'
 - id: pyramid-storyboard
   difficulty: intricate
   title: A pyramid presented as a narrated Storyboard, in a look the video's author picks
   track: pyramid
   status: not started
   kind: feature
-  depends_on: [pyramid-domain-model]
+  depends_on: []
   notes: 'Turns a pyramid into a Storyboard told top-down: the introduction, the governing
-    thought, the key line as an overview, each supporting group in its order with its
-    evidence (slides, footage, tables, code), and a closing recap. The look is the author''s
-    choice per video: animated Manim scenes (manim_paintings, the animation extra) or still
-    slides; neither is forced. A test makes a video from a small pyramid with a test voice.'
+    thought, the key line as an overview, each supporting group in its order with its evidence
+    (slides, footage, tables, code), and a closing recap. The look is the author''s choice
+    per video: animated Manim scenes (manim_paintings, the animation extra) or still slides;
+    neither is forced. A test makes a video from a small pyramid with a test voice.'
 - id: pyramid-chat-skill
   difficulty: design
   title: A Claude skill that builds a pyramid by chatting and writes the video's Python file
   track: skill
   status: not started
   kind: feature
-  depends_on: [pyramid-storyboard]
-  notes: 'Shipped as a Claude Code plugin from the krrollywood repository with a marketplace
-    entry, so authors install it where their video lives. It asks for the audience, then
-    builds the pyramid with the author (Situation, Complication, Question, governing thought,
-    key line, each group and its evidence), checks the principle''s rules as it goes, asks
-    which look the video takes, and writes one Python file that assembles the pyramid and
-    produces the video.'
+  depends_on:
+  - pyramid-storyboard
+  notes: Shipped as a Claude Code plugin from the krrollywood repository with a marketplace
+    entry, so authors install it where their video lives. It asks for the audience, then builds
+    the pyramid with the author (Situation, Complication, Question, governing thought, key
+    line, each group and its evidence), checks the principle's rules as it goes, asks which
+    look the video takes, and writes one Python file that assembles the pyramid and produces
+    the video.
+landed_item_count: 1
