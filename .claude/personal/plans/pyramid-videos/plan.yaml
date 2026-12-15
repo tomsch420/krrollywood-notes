@@ -27,8 +27,11 @@ items:
   difficulty: intricate
   title: A pyramid presented as a narrated Storyboard, in a look the video's author picks
   track: pyramid
-  status: not started
+  status: in progress
   kind: feature
+  branch: claude/pyramid-storyboard
+  pull_request_number: 5
+  session: local Claude Code session
   depends_on: []
   notes: 'Turns a pyramid into a Storyboard told top-down: the introduction, the governing
     thought, the key line as an overview, each supporting group in its order with its evidence
