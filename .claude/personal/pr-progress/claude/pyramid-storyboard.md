@@ -1,15 +1,11 @@
 ## pyramid-storyboard (plan pyramid-videos), cram2/krrollywood#5 (draft)
 
 Plan:
-- pyramid.PyramidExhibit (evidence shown as the author's own video, compared by fact).
-- pyramid_storyboard: PyramidNarrative decides scenes and lines; PyramidLook (ABC) draws them, one beat per line; PyramidWording holds the labels.
-- pyramid_slides: PyramidSlideLook + PyramidPointSlide.
-- pyramid_paintings: ManimPyramidLook + ManimPyramidCards.
-- ManimRenderer.cache_key includes the painting and theme digest, so scenes no longer collide in the cache.
-- Tests first; a small pyramid becomes an mp4 in each look with a test voice. README section.
+- PyramidNarrative + PyramidLook (pyramid_storyboard), PyramidSlideLook (pyramid_slides), ManimPyramidLook (pyramid_paintings), PyramidExhibit; AnimatedScene.held_after; Manim cache key by painting+theme.
 
 Done:
-- Branch, bootstrap 49dcdec, draft #5, item recorded in progress.
+- 0d40b44 held_after + cache key, ba40fbc narrative + slides, 94e91b1 Manim look, a139289 README.
+- At a139289: krrood check clean, 195 tests pass locally (Manim installed locally now); frames of both looks checked by eye.
 
 Next:
-- Tests, then the modules, krrood check, push, kickoff review.
+- Kickoff review (/code-review medium --fix 5) running; push its fixes, then CI, then the user's review. Stays a draft.
