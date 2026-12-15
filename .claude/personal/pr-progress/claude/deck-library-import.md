@@ -2,9 +2,11 @@
 
 Plan:
 - slide_style_kit's library as krrollywood.deck behind extra `deck`; tests in test/deck, left out without the extra (test/conftest.py); CI installs the extra and fonts, not TeX.
+- Five review findings fixed in a separate commit after the move (the user chose this over a follow-up PR).
 
 Done:
-- At 9ef7739: moved library and tests, README section, CI. krrood check and skills --check clean; 238 tests pass locally (37 deck, LaTeX ones included). Example deck renders identical .pptx and PDF pages to slide_style_kit's.
+- 9ef7739: move, README, CI; CI passed at 9ef7739; example output identical to slide_style_kit's.
+- 2bdc642: five bug fixes, each with a test that fails without it; 243 tests pass locally, krrood check clean. PR description updated.
 
 Next:
-- Code review (/code-review medium --fix 7) running; push its fixes; CI on the result; the user's review. Stays a draft.
+- CI on 2bdc642; the user's review. Stays a draft until they mark it ready.
