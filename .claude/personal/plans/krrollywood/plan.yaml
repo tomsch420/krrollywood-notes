@@ -36,8 +36,10 @@ items:
     frame types
   repository: cram2/krrollywood
   track: repository
-  status: not started
+  status: in progress
   recommended_model: sonnet
+  pull_request_number: 2
+  session: Claude Code session ee1229d9-6485-4326-8798-377139083f11 (local)
   depends_on: []
   notes: 'Color, Point2, PlanarBoundingBox and HomogeneousTransformationMatrix come from krrood_image
     (or krrood_spatial_math) instead of semantic_digital_twin, which leaves the dependencies;
