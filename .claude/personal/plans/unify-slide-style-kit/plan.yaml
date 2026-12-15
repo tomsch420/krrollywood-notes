@@ -32,7 +32,7 @@ items:
     title: "Move slide_style_kit's library into krrollywood as krrollywood.deck"
     track: deck-library
     depends_on: []
-    status: not started
+    status: in progress
     difficulty: intricate
     kind: feature
     notes: >
