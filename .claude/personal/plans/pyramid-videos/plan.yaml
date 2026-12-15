@@ -32,9 +32,7 @@ items:
   pull_request_number: 4
   session: Claude Code session 7fe209d8-9612-4824-a2df-d28d7e11ef2e (local)
   blockers:
-    - >-
-      Review on #4 (tomsch420, at 0baa84b): the names in pyramid.py are too generic (Evidence, Leaf
-      and the rest) and would clash with other concepts; rename them to specific ones.
+    - ""
   depends_on: []
   notes: 'A krrollywood.pyramid module: an introduction as Situation, Complication, Question
     and the Answer (the governing thought); the key line answering the question that thought
