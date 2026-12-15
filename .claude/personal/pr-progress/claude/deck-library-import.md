@@ -9,4 +9,4 @@ Done:
 - 2bdc642: five bug fixes, each with a test that fails without it; 243 tests pass locally, krrood check clean. PR description updated.
 
 Next:
-- CI on 2bdc642; the user's review. Stays a draft until they mark it ready.
+- CI passed at 2bdc642. The user's review. Stays a draft until they mark it ready.
