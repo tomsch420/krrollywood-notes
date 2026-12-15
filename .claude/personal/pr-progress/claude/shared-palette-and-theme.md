@@ -10,7 +10,8 @@ Done:
 
 - 9935ea1: enums subclass their themes, matching dropped; 268 tests pass, krrood check clean, lint at HEAD's; example deck still identical to main.
 
+- 3368548 (CI passed): Self from typing_extensions; CI at 9935ea1 failed krrood check (TID251, typing banned).
+
 Next:
-- CI on 9935ea1.
 - Open for the user: predefined NEUTRAL/DARK deck themes, here or later.
 - The user's review. Stays a draft until they mark it ready.
