@@ -27,8 +27,11 @@ items:
   difficulty: design
   title: A Claude skill that builds a pyramid by chatting and writes the video's Python file
   track: skill
-  status: not started
+  status: in progress
   kind: feature
+  branch: claude/pyramid-chat-skill
+  pull_request_number: 6
+  session: local session 080e3207-f04c-4147-ba06-65324483ab4d
   depends_on: []
   notes: Shipped as a Claude Code plugin from the krrollywood repository with a marketplace
     entry, so authors install it where their video lives. It asks for the audience, then builds
