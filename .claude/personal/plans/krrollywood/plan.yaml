@@ -1,11 +1,11 @@
 schema_version: 1
 id: krrollywood
 title: krrollywood, the narrated-video package, in its own repository
-description: 'Everything krrollywood (crollywood from #472, renamed) needs to stand as its
+description: 'Everything krrollywood (crollywood from AbdelrhmanBassiouny/cognitive_robot_abstract_machine#472, renamed) needs to stand as its
   own repository on krrood and krrood_image instead of semantic_digital_twin: krrood.units
   landed in krrood, the krrood_image domain model, the repository itself, its move onto krrood_image,
-  and the Manim explainer scenes built on it. #472 is never merged.'
-default_repository: tomsch420/cognitive_robot_abstract_machine
+  and the Manim explainer scenes built on it. AbdelrhmanBassiouny/cognitive_robot_abstract_machine#472 is never merged.'
+default_repository: cram2/krrollywood
 waves:
 - id: foundations
   name: 'Wave 1: What krrollywood imports'
@@ -41,8 +41,8 @@ items:
   depends_on: []
   notes: 'Color, Point2, PlanarBoundingBox and HomogeneousTransformationMatrix come from krrood_image
     (or krrood_spatial_math) instead of semantic_digital_twin, which leaves the dependencies;
-    the frame types moved to krrood_image in #524. Post every API change #429 must follow
-    on #471.'
+    the frame types moved to krrood_image in AbdelrhmanBassiouny/cognitive_robot_abstract_machine#524. Post every API change AbdelrhmanBassiouny/cognitive_robot_abstract_machine#429 must follow
+    on AbdelrhmanBassiouny/cognitive_robot_abstract_machine#471.'
   branch: claude/krrollywood-on-krrimage
 - id: manim-scenes
   title: Animated explainer scenes drawn with Manim, narrated and timed by the package
