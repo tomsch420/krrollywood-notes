@@ -26,8 +26,11 @@ items:
   difficulty: design
   title: The Minto Pyramid Principle as a domain model in krrollywood
   track: pyramid
-  status: not started
+  status: in progress
   kind: feature
+  branch: claude/pyramid-domain-model
+  pull_request_number: 4
+  session: Claude Code session 7fe209d8-9612-4824-a2df-d28d7e11ef2e (local)
   depends_on: []
   notes: 'A krrollywood.pyramid module: an introduction as Situation, Complication, Question
     and the Answer (the governing thought); the key line answering the question that thought
