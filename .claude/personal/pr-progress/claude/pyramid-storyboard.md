@@ -4,8 +4,9 @@ Plan:
 - PyramidNarrative + PyramidLook, PyramidSlideLook, ManimPyramidLook, PyramidExhibit; AnimatedScene.held_after; Manim cache key by painting+theme.
 
 Done:
-- 0d40b44, ba40fbc, 94e91b1, a139289: the work; 3f72777: kickoff review fixes (slide shrink-to-fit, label wrapping, card heading fit; footage exhibit length documented).
-- At 3f72777: krrood check clean, 196 tests pass locally (Manim included).
+- Work through 3f72777 (incl. kickoff review fixes); CI passed at 3f72777.
+- Review (tomsch420): PyramidWording kept a dataclass (user's choice, replaceable labels); said() helpers inlined in d46e758. Both threads answered and resolved.
+- At d46e758: krrood check clean, 196 tests pass locally; merge probe clean onto main a94d13d.
 
 Next:
-- CI on 3f72777, then the user's review; stays a draft until they mark it ready.
+- CI on d46e758, then the user's re-review; stays a draft until they mark it ready.
