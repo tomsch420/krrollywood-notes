@@ -1,0 +1,63 @@
+{
+  "number": 4,
+  "read_at": "2026-12-15T12:44:07.496005Z",
+  "threads": {
+    "4929529194": {
+      "id": "PRRT_kwDOVSRFks7EY_Yu",
+      "isResolved": false,
+      "isOutdated": false,
+      "path": "src/krrollywood/pyramid.py",
+      "line": 20,
+      "comments": [
+        {
+          "databaseId": 4929529194,
+          "author": {
+            "login": "tomsch420"
+          },
+          "body": "name to generic",
+          "diffHunk": "@@ -0,0 +1,258 @@\n+\"\"\"\n+A message built as Minto's pyramid: an introduction that leads to a question, the answer\n+to it on top, and under every point the group of ideas that answers the question it\n+raises. The rules the principle sets raise exceptions; whether a group leaves nothing out\n+and says nothing twice (MECE) stays the author's judgment.\n+\"\"\"\n+\n+from __future__ import annotations\n+\n+from abc import ABC, abstractmethod\n+from dataclasses import dataclass\n+from enum import Enum, auto\n+\n+from krrollywood.exceptions import IdeaInTwoPlaces, TooFewSupportingIdeas\n+\n+# %% ideas\n+\n+\n+@dataclass(frozen=True, kw_only=True)\n+class Evidence:",
+          "createdAt": "2026-12-15T12:41:35Z",
+          "url": "https://github.com/cram2/krrollywood/pull/4#discussion_r4929529194"
+        }
+      ]
+    },
+    "4929531345": {
+      "id": "PRRT_kwDOVSRFks7EY_tY",
+      "isResolved": false,
+      "isOutdated": false,
+      "path": "src/krrollywood/pyramid.py",
+      "line": 58,
+      "comments": [
+        {
+          "databaseId": 4929531345,
+          "author": {
+            "login": "tomsch420"
+          },
+          "body": "name to generic",
+          "diffHunk": "@@ -0,0 +1,258 @@\n+\"\"\"\n+A message built as Minto's pyramid: an introduction that leads to a question, the answer\n+to it on top, and under every point the group of ideas that answers the question it\n+raises. The rules the principle sets raise exceptions; whether a group leaves nothing out\n+and says nothing twice (MECE) stays the author's judgment.\n+\"\"\"\n+\n+from __future__ import annotations\n+\n+from abc import ABC, abstractmethod\n+from dataclasses import dataclass\n+from enum import Enum, auto\n+\n+from krrollywood.exceptions import IdeaInTwoPlaces, TooFewSupportingIdeas\n+\n+# %% ideas\n+\n+\n+@dataclass(frozen=True, kw_only=True)\n+class Evidence:\n+    \"\"\"\n+    Something a scene can show to bear out an idea at the bottom of the pyramid. Kinds a\n+    scene shows differently, such as a table or a figure, are subclasses.\n+    \"\"\"\n+\n+    fact: str\n+    \"\"\"\n+    What it shows, as a sentence.\n+    \"\"\"\n+\n+    source: str | None = None\n+    \"\"\"\n+    Where it comes from, such as an experiment or a paper; ``None`` when it is not\n+    given.\n+    \"\"\"\n+\n+\n+@dataclass(frozen=True, kw_only=True)\n+class Idea(ABC):\n+    \"\"\"\n+    One statement of the pyramid.\n+    \"\"\"\n+\n+    statement: str\n+    \"\"\"\n+    The idea, as a sentence that says something.\n+    \"\"\"\n+\n+    @property\n+    @abstractmethod\n+    def reading_order(self) -> tuple[Idea, ...]:\n+        \"\"\"\n+        This idea, then every idea under it, from the top down and left to right.\n+        \"\"\"\n+\n+\n+@dataclass(frozen=True, kw_only=True)\n+class Leaf(Idea):",
+          "createdAt": "2026-12-15T12:41:46Z",
+          "url": "https://github.com/cram2/krrollywood/pull/4#discussion_r4929531345"
+        }
+      ]
+    },
+    "4929542521": {
+      "id": "PRRT_kwDOVSRFks7EZBWi",
+      "isResolved": false,
+      "isOutdated": false,
+      "path": "src/krrollywood/pyramid.py",
+      "line": 1,
+      "comments": [
+        {
+          "databaseId": 4929542521,
+          "author": {
+            "login": "tomsch420"
+          },
+          "body": "the names here are too generic, make it more specific so it wont clash with other \"Evidence\" or \"Leaf\" concepts",
+          "diffHunk": "",
+          "createdAt": "2026-12-15T12:42:40Z",
+          "url": "https://github.com/cram2/krrollywood/pull/4#discussion_r4929542521"
+        }
+      ]
+    }
+  }
+}
