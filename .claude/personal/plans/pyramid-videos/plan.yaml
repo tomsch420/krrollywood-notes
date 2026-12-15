@@ -23,33 +23,17 @@ tracks:
   name: Pyramid chat skill
   wave: authoring
 items:
-- id: pyramid-storyboard
-  difficulty: intricate
-  title: A pyramid presented as a narrated Storyboard, in a look the video's author picks
-  track: pyramid
-  status: in progress
-  kind: feature
-  branch: claude/pyramid-storyboard
-  pull_request_number: 5
-  session: local Claude Code session
-  depends_on: []
-  notes: 'Turns a pyramid into a Storyboard told top-down: the introduction, the governing
-    thought, the key line as an overview, each supporting group in its order with its evidence
-    (slides, footage, tables, code), and a closing recap. The look is the author''s choice
-    per video: animated Manim scenes (manim_paintings, the animation extra) or still slides;
-    neither is forced. A test makes a video from a small pyramid with a test voice.'
 - id: pyramid-chat-skill
   difficulty: design
   title: A Claude skill that builds a pyramid by chatting and writes the video's Python file
   track: skill
   status: not started
   kind: feature
-  depends_on:
-  - pyramid-storyboard
+  depends_on: []
   notes: Shipped as a Claude Code plugin from the krrollywood repository with a marketplace
     entry, so authors install it where their video lives. It asks for the audience, then builds
     the pyramid with the author (Situation, Complication, Question, governing thought, key
     line, each group and its evidence), checks the principle's rules as it goes, asks which
     look the video takes, and writes one Python file that assembles the pyramid and produces
     the video.
-landed_item_count: 1
+landed_item_count: 2
