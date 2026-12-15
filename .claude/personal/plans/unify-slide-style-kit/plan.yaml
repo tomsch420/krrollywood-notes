@@ -1,131 +1,115 @@
 schema_version: 1
 id: unify-slide-style-kit
-title: "Unify slide_style_kit into krrollywood"
-description: >
-  Bring slide_style_kit's deck library (a lecture deck described once in Python, rendered
-  to .pptx and .pdf in the Uni Bremen look) into krrollywood, then merge what both
-  packages duplicate - palette and theme, typefaces, code colouring, LaTeX formulas -
-  and bridge decks and narrated videos. The lecture decks stay in slide_style_kit.
+title: Unify slide_style_kit into krrollywood
+description: 'Bring slide_style_kit''s deck library (a lecture deck described once in Python,
+  rendered to .pptx and .pdf in the Uni Bremen look) into krrollywood, then merge what both
+  packages duplicate - palette and theme, typefaces, code colouring, LaTeX formulas - and
+  bridge decks and narrated videos. The lecture decks stay in slide_style_kit.
+
+  '
 default_repository: cram2/krrollywood
 waves:
-  - id: move-in
-    name: "Move the deck library in"
-  - id: merge
-    name: "Merge what both packages duplicate"
-  - id: bridge
-    name: "Bridge decks and videos"
+- id: move-in
+  name: Move the deck library in
+- id: merge
+  name: Merge what both packages duplicate
+- id: bridge
+  name: Bridge decks and videos
 tracks:
-  - id: deck-library
-    name: "Deck library"
-    wave: move-in
-  - id: shared-look
-    name: "One look: palette, theme and typefaces"
-    wave: merge
-  - id: shared-text
-    name: "One code colouring and one formula typesetter"
-    wave: merge
-  - id: deck-video-bridge
-    name: "Decks and videos from one source"
-    wave: bridge
+- id: deck-library
+  name: Deck library
+  wave: move-in
+- id: shared-look
+  name: 'One look: palette, theme and typefaces'
+  wave: merge
+- id: shared-text
+  name: One code colouring and one formula typesetter
+  wave: merge
+- id: deck-video-bridge
+  name: Decks and videos from one source
+  wave: bridge
 items:
-  - id: deck-library-import
-    title: "Move slide_style_kit's library into krrollywood as krrollywood.deck"
-    track: deck-library
-    branch: claude/deck-library-import
-    pull_request_number: 7
-    session: local:68ebf9cc-5efb-46d3-8077-c5bb6ff476ee
-    depends_on: []
-    status: in progress
-    difficulty: intricate
-    kind: feature
-    notes: >
-      Move src/slide_style_kit (deck, slides, elements, components, markup, geometry,
-      style, fonts, formulas, renderers, assets, example) with its tests into the
-      subpackage krrollywood.deck, unchanged in behaviour, behind an extra `deck`
-      (python-pptx, reportlab, svglib, lxml). Tests needing LaTeX or the Liberation fonts
-      are skipped where those are missing, as the Manim tests are. Imports of
-      krrood.patterns/krrood.exceptions must resolve with krrollywood's krrood-core
-      dependency. README gains a Decks section; the example runs as
-      `python -m krrollywood.deck.example`.
-    sources:
-      - id: slide-style-kit
-        type: webpage
-        title: "tomsch420/slide_style_kit"
-        URL: https://github.com/tomsch420/slide_style_kit
-        note: "The library to move: src/slide_style_kit, test/, pyproject's deps and package data."
-  - id: shared-palette-and-theme
-    title: "One palette and theme for decks and videos, with the Uni Bremen look as a VideoTheme"
-    track: shared-look
-    depends_on: [deck-library-import]
-    status: not started
-    difficulty: design
-    kind: maintenance
-    notes: >
-      deck.style.Color (hex StrEnum) and VideoTheme (krrood_image Colors) both name page,
-      text, structure/accent and alert colours. Decks take a theme like slides do, its
-      Uni Bremen palette becomes a VideoTheme (e.g. VideoTheme.uni_bremen()) so a video
-      can match a lecture, and the hex enum goes. The deck's rendered output must not
-      change.
-  - id: shared-typefaces
-    title: "One typeface model and font-file lookup"
-    track: shared-look
-    depends_on: [shared-palette-and-theme]
-    status: not started
-    difficulty: intricate
-    kind: maintenance
-    notes: >
-      Merge deck.fonts (FontFiles, FontVariant, SLIDEKIT_* environment variables,
-      Liberation/DejaVu) and deck.style.Typeface with krrollywood.lettering (Typeface,
-      FontFace, FontName, FontStyle). One lookup of font files serves the PDF renderer and
-      Typesetting; the .pptx keeps naming installed fonts. Environment variables follow
-      krrollywood's naming (cf. cache.EnvironmentVariable).
-  - id: shared-code-colouring
-    title: "One pygments-based code colouring for deck CodeBlocks and video code"
-    track: shared-text
-    depends_on: [deck-library-import]
-    status: not started
-    difficulty: intricate
-    kind: maintenance
-    notes: >
-      deck.components.CodeBlock and krrollywood.code (Token, CodePiece, CodeLine,
-      CodeTypesetting with the theme's SyntaxColors) each cut code with pygments. Keep one
-      tokenisation and one mapping of token kinds to SyntaxColors; CodeBlock draws its
-      pieces from it. Coordinate with shared-palette-and-theme on where SyntaxColors
-      lives.
-  - id: shared-formula-typesetting
-    title: "One cached LaTeX formula typesetter for decks, slides and Manim scenes"
-    track: shared-text
-    depends_on: [deck-library-import]
-    status: not started
-    difficulty: design
-    kind: feature
-    notes: >
-      deck.formulas.FormulaTypesetter (latex to DVI, dvisvgm to SVG, dvipng to PNG, cached
-      in ~/.cache/slide_style_kit/formulas) moves under krrollywood's SceneCache root
-      (KRROLLYWOOD_CACHE) and also serves video slides (a formula as a frame) and a
-      ManimFormula builder, drawn in the theme's colours. Missing LaTeX raises
-      MissingLatexTool; its tests skip without TeX.
-  - id: pyramid-deck
-    title: "Render a MintoPyramid as a lecture deck"
-    track: deck-video-bridge
-    depends_on: [shared-palette-and-theme]
-    status: not started
-    difficulty: design
-    kind: feature
-    notes: >
-      A deck look for pyramid_storyboard's PyramidNarrative: the same scenes in reading
-      order as deck slides (introduction, answer and key line, groupings, evidence,
-      recap), each idea's lines as speaker notes, labels from PyramidWording. The
-      pyramid-video skill then offers a deck (.pptx/.pdf) besides a video.
-  - id: narrated-deck
-    title: "Turn a deck into a narrated video, its speaker notes as narration"
-    track: deck-video-bridge
-    depends_on: [shared-palette-and-theme, shared-typefaces]
-    status: not started
-    difficulty: design
-    kind: feature
-    notes: >
-      A Storyboard from a Deck: each slide rendered to a picture (from the PDF renderer)
-      as a HeldSlide, its speaker notes (Slide.speaker_notes, without the to-do) split
-      into NarratedLines; videos on slides play as footage. Lets a lecture deck become a
-      narrated recording without describing it twice.
+- id: shared-palette-and-theme
+  title: One palette and theme for decks and videos, with the Uni Bremen look as a VideoTheme
+  track: shared-look
+  depends_on: []
+  status: not started
+  difficulty: design
+  kind: maintenance
+  notes: 'deck.style.Color (hex StrEnum) and VideoTheme (krrood_image Colors) both name page,
+    text, structure/accent and alert colours. Decks take a theme like slides do, its Uni Bremen
+    palette becomes a VideoTheme (e.g. VideoTheme.uni_bremen()) so a video can match a lecture,
+    and the hex enum goes. The deck''s rendered output must not change.
+
+    '
+- id: shared-typefaces
+  title: One typeface model and font-file lookup
+  track: shared-look
+  depends_on:
+  - shared-palette-and-theme
+  status: not started
+  difficulty: intricate
+  kind: maintenance
+  notes: 'Merge deck.fonts (FontFiles, FontVariant, SLIDEKIT_* environment variables, Liberation/DejaVu)
+    and deck.style.Typeface with krrollywood.lettering (Typeface, FontFace, FontName, FontStyle).
+    One lookup of font files serves the PDF renderer and Typesetting; the .pptx keeps naming
+    installed fonts. Environment variables follow krrollywood''s naming (cf. cache.EnvironmentVariable).
+
+    '
+- id: shared-code-colouring
+  title: One pygments-based code colouring for deck CodeBlocks and video code
+  track: shared-text
+  depends_on: []
+  status: not started
+  difficulty: intricate
+  kind: maintenance
+  notes: 'deck.components.CodeBlock and krrollywood.code (Token, CodePiece, CodeLine, CodeTypesetting
+    with the theme''s SyntaxColors) each cut code with pygments. Keep one tokenisation and
+    one mapping of token kinds to SyntaxColors; CodeBlock draws its pieces from it. Coordinate
+    with shared-palette-and-theme on where SyntaxColors lives.
+
+    '
+- id: shared-formula-typesetting
+  title: One cached LaTeX formula typesetter for decks, slides and Manim scenes
+  track: shared-text
+  depends_on: []
+  status: not started
+  difficulty: design
+  kind: feature
+  notes: 'deck.formulas.FormulaTypesetter (latex to DVI, dvisvgm to SVG, dvipng to PNG, cached
+    in ~/.cache/slide_style_kit/formulas) moves under krrollywood''s SceneCache root (KRROLLYWOOD_CACHE)
+    and also serves video slides (a formula as a frame) and a ManimFormula builder, drawn
+    in the theme''s colours. Missing LaTeX raises MissingLatexTool; its tests skip without
+    TeX.
+
+    '
+- id: pyramid-deck
+  title: Render a MintoPyramid as a lecture deck
+  track: deck-video-bridge
+  depends_on:
+  - shared-palette-and-theme
+  status: not started
+  difficulty: design
+  kind: feature
+  notes: 'A deck look for pyramid_storyboard''s PyramidNarrative: the same scenes in reading
+    order as deck slides (introduction, answer and key line, groupings, evidence, recap),
+    each idea''s lines as speaker notes, labels from PyramidWording. The pyramid-video skill
+    then offers a deck (.pptx/.pdf) besides a video.
+
+    '
+- id: narrated-deck
+  title: Turn a deck into a narrated video, its speaker notes as narration
+  track: deck-video-bridge
+  depends_on:
+  - shared-palette-and-theme
+  - shared-typefaces
+  status: not started
+  difficulty: design
+  kind: feature
+  notes: 'A Storyboard from a Deck: each slide rendered to a picture (from the PDF renderer)
+    as a HeldSlide, its speaker notes (Slide.speaker_notes, without the to-do) split into
+    NarratedLines; videos on slides play as footage. Lets a lecture deck become a narrated
+    recording without describing it twice.
+
+    '
+landed_item_count: 1
