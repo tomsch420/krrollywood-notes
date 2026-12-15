@@ -10,5 +10,7 @@ Done:
 - krrood check passes; 138 tests pass; kickoff code review (medium): no findings.
 - Plan moved from tomsch420/cognitive_robot_abstract_machine's notes to tomsch420/krrollywood-notes; default_repository cram2/krrollywood, monorepo references spelled out.
 
+- #2 merged (83e7ab6); manim-scenes then landed as #3 (Narenvasant, d0230b6), so plan krrollywood is complete and removed.
+
 Next:
-- Review and merge #2; the item then lands, and manim-scenes and #429 see it ready.
+- Nothing; #429 can build on krrollywood as it stands.
