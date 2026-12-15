@@ -31,6 +31,9 @@ items:
   - id: deck-library-import
     title: "Move slide_style_kit's library into krrollywood as krrollywood.deck"
     track: deck-library
+    branch: claude/deck-library-import
+    pull_request_number: 7
+    session: local:68ebf9cc-5efb-46d3-8077-c5bb6ff476ee
     depends_on: []
     status: in progress
     difficulty: intricate
