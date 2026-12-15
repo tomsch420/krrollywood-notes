@@ -1,11 +1,12 @@
 ## pyramid-domain-model (plan pyramid-videos), cram2/krrollywood#4 (draft)
 
 Plan:
-- Tests first in test/test_pyramid.py, then src/krrollywood/pyramid.py, rules as DataclassExceptions in exceptions.py, README section; krrood check + full suite.
+- krrollywood.pyramid domain model with its rules as exceptions; no rendering.
 
 Done:
-- Branch claude/pyramid-domain-model from main (d0230b6), draft #4, item recorded in progress.
-- Decided: groups live only under the point they sum up; every group holds the question it answers; Evidence is a fact with optional source, subclassable by rendering items.
+- 6028176: pyramid.py (Introduction, Pyramid, Point/Leaf, Evidence, DeductiveGroup/InductiveGroup, IdeaOrder), TooFewSupportingIdeas and IdeaInTwoPlaces, test/test_pyramid.py (11 tests).
+- 0baa84b: README "Pyramids" section.
+- krrood check --all-lines clean; 164 tests pass locally at 0baa84b; kickoff review (medium): no findings.
 
 Next:
-- Write the tests and the module.
+- CI on #4, then the user's review; mark ready once they agree with the Evidence and question-per-group decisions.
