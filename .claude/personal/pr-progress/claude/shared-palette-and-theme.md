@@ -5,8 +5,10 @@ Plan:
 - VideoTheme gains alert and SyntaxColors.comment; neutral/dark unchanged.
 
 Done:
-- 05f0763: the change, README, video skill offers uni_bremen; 266 tests pass, krrood check clean; example deck (+formula, to-do, all spans) renders identical .pptx XML and PDF pages to main 5cf69ad.
+- 05f0763: the change, README, video skill offers uni_bremen.
+- Review fix: .pptx slides painted in a non-white page colour; test fails without it. 267 tests pass, krrood check clean; example deck still identical .pptx XML and PDF pages to main 5cf69ad.
 
 Next:
-- Code review (medium --fix) running; commit and push its fixes, then CI.
+- CI on the pushed head.
+- Open for the user: palettes for the neutral/dark themes (review finding 2, not fixed).
 - The user's review. Stays a draft until they mark it ready.
