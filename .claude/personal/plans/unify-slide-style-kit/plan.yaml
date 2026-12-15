@@ -32,8 +32,11 @@ items:
 - id: shared-palette-and-theme
   title: One palette and theme for decks and videos, with the Uni Bremen look as a VideoTheme
   track: shared-look
+  branch: claude/shared-palette-and-theme
+  pull_request_number: 8
+  session: local Claude Code session 05d7344b-fdb7-452c-b4da-f94e1c4a1f0e
   depends_on: []
-  status: not started
+  status: in progress
   difficulty: design
   kind: maintenance
   notes: 'deck.style.Color (hex StrEnum) and VideoTheme (krrood_image Colors) both name page,
