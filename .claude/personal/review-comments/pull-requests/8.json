@@ -1,0 +1,64 @@
+{
+  "number": 8,
+  "read_at": "2026-12-15T20:21:44.713361Z",
+  "threads": {
+    "4932761168": {
+      "id": "PRRT_kwDOVSRFks7EgcwL",
+      "isResolved": false,
+      "isOutdated": true,
+      "path": "src/krrollywood/deck/deck.py",
+      "line": null,
+      "comments": [
+        {
+          "databaseId": 4932761168,
+          "author": {
+            "login": "tomsch420"
+          },
+          "body": "weird that this uses a video theme. can you find a common abstraction between slide and video themes and then use the appropriate wording?",
+          "diffHunk": "@@ -87,16 +88,20 @@ def elements(\n         page_number: int,\n         sections: list[str],\n         page_size: Size,\n+        theme: VideoTheme,",
+          "createdAt": "2026-12-15T16:20:50Z",
+          "url": "https://github.com/cram2/krrollywood/pull/8#discussion_r4932761168"
+        },
+        {
+          "databaseId": 4932844772,
+          "author": {
+            "login": "tomsch420"
+          },
+          "body": "Done in f0d8913. `krrollywood.theme.Theme` is the common abstraction: it holds the colours every medium draws in (page, text, muted, hairline, panel, marker, accent, alert, syntax). `VideoTheme(Theme)` adds the fonts and the footage colours. `krrollywood.deck.style.DeckTheme(Theme)` adds what only a deck draws, and it replaces `DeckPalette`. `Deck.theme`, the slides, the decoration, the components and the markup now take a single `theme: DeckTheme`, so the separate `palette=` is gone too. `DeckTheme.matching(theme=..., ...)` builds a deck theme in another theme's colours.\n\nI named it `DeckTheme` rather than `SlideTheme` because krrollywood's own `slides` are video slides, and they take a `VideoTheme`.",
+          "diffHunk": "@@ -87,16 +88,20 @@ def elements(\n         page_number: int,\n         sections: list[str],\n         page_size: Size,\n+        theme: VideoTheme,",
+          "createdAt": "2026-12-15T16:26:18Z",
+          "url": "https://github.com/cram2/krrollywood/pull/8#discussion_r4932844772"
+        }
+      ]
+    },
+    "4932779119": {
+      "id": "PRRT_kwDOVSRFks7EgfWa",
+      "isResolved": false,
+      "isOutdated": true,
+      "path": "src/krrollywood/theme.py",
+      "line": null,
+      "comments": [
+        {
+          "databaseId": 4932779119,
+          "author": {
+            "login": "tomsch420"
+          },
+          "body": "make an enum with predefined VideoThemes",
+          "diffHunk": "@@ -136,12 +148,40 @@ def dark(cls) -> VideoTheme:\n             panel=Color.from_hexadecimal(hexadecimal_color=\"#161B22\"),\n             marker=Color.from_hexadecimal(hexadecimal_color=\"#4D3F12\"),\n             accent=Color.from_hexadecimal(hexadecimal_color=\"#F0883E\"),\n+            alert=Color.from_hexadecimal(hexadecimal_color=\"#F85149\"),\n             syntax=SyntaxColors(\n                 call=Color.from_hexadecimal(hexadecimal_color=\"#5B8DEF\"),\n                 class_name=Color.from_hexadecimal(hexadecimal_color=\"#BC8CFF\"),\n                 string=Color.from_hexadecimal(hexadecimal_color=\"#3FB97A\"),\n                 number=Color.from_hexadecimal(hexadecimal_color=\"#E3B341\"),\n                 keyword=Color.from_hexadecimal(hexadecimal_color=\"#FF7B72\"),\n+                comment=Color.from_hexadecimal(hexadecimal_color=\"#8B949E\"),\n+            ),\n+        )\n+\n+    @classmethod\n+    def uni_bremen(cls) -> VideoTheme:",
+          "createdAt": "2026-12-15T16:21:59Z",
+          "url": "https://github.com/cram2/krrollywood/pull/8#discussion_r4932779119"
+        },
+        {
+          "databaseId": 4932845107,
+          "author": {
+            "login": "tomsch420"
+          },
+          "body": "Done in f0d8913. `PredefinedVideoTheme` has `NEUTRAL`, `DARK` and `UNI_BREMEN`, and its members' values are `VideoTheme`s. It replaces the `neutral()`, `dark()` and `uni_bremen()` classmethods everywhere: defaults, tests, the README, and the video skill, which now asks for one of its members. Decks get `PredefinedDeckTheme.UNI_BREMEN`. It is `DeckTheme.matching()` applied to the Uni Bremen video theme, and a test checks that the two agree on every shared colour.",
+          "diffHunk": "@@ -136,12 +148,40 @@ def dark(cls) -> VideoTheme:\n             panel=Color.from_hexadecimal(hexadecimal_color=\"#161B22\"),\n             marker=Color.from_hexadecimal(hexadecimal_color=\"#4D3F12\"),\n             accent=Color.from_hexadecimal(hexadecimal_color=\"#F0883E\"),\n+            alert=Color.from_hexadecimal(hexadecimal_color=\"#F85149\"),\n             syntax=SyntaxColors(\n                 call=Color.from_hexadecimal(hexadecimal_color=\"#5B8DEF\"),\n                 class_name=Color.from_hexadecimal(hexadecimal_color=\"#BC8CFF\"),\n                 string=Color.from_hexadecimal(hexadecimal_color=\"#3FB97A\"),\n                 number=Color.from_hexadecimal(hexadecimal_color=\"#E3B341\"),\n                 keyword=Color.from_hexadecimal(hexadecimal_color=\"#FF7B72\"),\n+                comment=Color.from_hexadecimal(hexadecimal_color=\"#8B949E\"),\n+            ),\n+        )\n+\n+    @classmethod\n+    def uni_bremen(cls) -> VideoTheme:",
+          "createdAt": "2026-12-15T16:26:19Z",
+          "url": "https://github.com/cram2/krrollywood/pull/8#discussion_r4932845107"
+        }
+      ]
+    }
+  }
+}
