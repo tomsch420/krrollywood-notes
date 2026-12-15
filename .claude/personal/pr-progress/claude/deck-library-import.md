@@ -1,13 +1,10 @@
 ## deck-library-import (plan unify-slide-style-kit), cram2/krrollywood#7 (draft)
 
 Plan:
-- Copy src/slide_style_kit to src/krrollywood/deck, imports rewritten; assets as package data.
-- Tests to test/deck, left out without the `deck` extra; formula tests skip without TeX.
-- pyproject extra `deck`, krrood check exclude for assets; CI installs the extra and fonts.
-- README Decks section; example as `python -m krrollywood.deck.example`.
+- slide_style_kit's library as krrollywood.deck behind extra `deck`; tests in test/deck, left out without the extra (test/conftest.py); CI installs the extra and fonts, not TeX.
 
 Done:
-- Branch, draft PR #7, plan item recorded in progress.
+- At 9ef7739: moved library and tests, README section, CI. krrood check and skills --check clean; 238 tests pass locally (37 deck, LaTeX ones included). Example deck renders identical .pptx and PDF pages to slide_style_kit's.
 
 Next:
-- Move the code and tests, run krrood check and pytest.
+- Code review (/code-review medium --fix 7) running; push its fixes; CI on the result; the user's review. Stays a draft.
