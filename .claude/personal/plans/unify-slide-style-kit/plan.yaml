@@ -32,8 +32,11 @@ items:
 - id: shared-typefaces
   title: One typeface model and font-file lookup
   track: shared-look
+  branch: claude/shared-typefaces
+  pull_request_number: 9
+  session: local Claude Code session (no URL)
   depends_on: []
-  status: not started
+  status: in progress
   difficulty: intricate
   kind: maintenance
   notes: 'Merge deck.fonts (FontFiles, FontVariant, SLIDEKIT_* environment variables, Liberation/DejaVu)
