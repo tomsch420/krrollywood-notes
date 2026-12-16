@@ -29,22 +29,6 @@ tracks:
   name: Decks and videos from one source
   wave: bridge
 items:
-- id: shared-typefaces
-  title: One typeface model and font-file lookup
-  track: shared-look
-  branch: claude/shared-typefaces
-  pull_request_number: 9
-  session: local Claude Code session (no URL)
-  depends_on: []
-  status: in progress
-  difficulty: intricate
-  kind: maintenance
-  notes: 'Merge deck.fonts (FontFiles, FontVariant, SLIDEKIT_* environment variables, Liberation/DejaVu)
-    and deck.style.Typeface with krrollywood.lettering (Typeface, FontFace, FontName, FontStyle).
-    One lookup of font files serves the PDF renderer and Typesetting; the .pptx keeps naming
-    installed fonts. Environment variables follow krrollywood''s naming (cf. cache.EnvironmentVariable).
-
-    '
 - id: shared-code-colouring
   title: One pygments-based code colouring for deck CodeBlocks and video code
   track: shared-text
@@ -88,8 +72,7 @@ items:
 - id: narrated-deck
   title: Turn a deck into a narrated video, its speaker notes as narration
   track: deck-video-bridge
-  depends_on:
-  - shared-typefaces
+  depends_on: []
   status: not started
   difficulty: design
   kind: feature
@@ -99,4 +82,4 @@ items:
     recording without describing it twice.
 
     '
-landed_item_count: 2
+landed_item_count: 3
