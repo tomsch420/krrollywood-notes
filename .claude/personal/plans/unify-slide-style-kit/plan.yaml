@@ -32,8 +32,11 @@ items:
 - id: shared-formula-typesetting
   title: One cached LaTeX formula typesetter for decks, slides and Manim scenes
   track: shared-text
+  branch: claude/shared-formula-typesetting
+  pull_request_number: 11
+  session: local Claude Code session on ai-0003e
   depends_on: []
-  status: not started
+  status: in progress
   difficulty: design
   kind: feature
   notes: 'deck.formulas.FormulaTypesetter (latex to DVI, dvisvgm to SVG, dvipng to PNG, cached
