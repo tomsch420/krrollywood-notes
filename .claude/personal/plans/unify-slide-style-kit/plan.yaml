@@ -29,27 +29,10 @@ tracks:
   name: Decks and videos from one source
   wave: bridge
 items:
-- id: shared-palette-and-theme
-  title: One palette and theme for decks and videos, with the Uni Bremen look as a VideoTheme
-  track: shared-look
-  branch: claude/shared-palette-and-theme
-  pull_request_number: 8
-  session: local Claude Code session 05d7344b-fdb7-452c-b4da-f94e1c4a1f0e
-  depends_on: []
-  status: in progress
-  difficulty: design
-  kind: maintenance
-  notes: 'deck.style.Color (hex StrEnum) and VideoTheme (krrood_image Colors) both name page,
-    text, structure/accent and alert colours. Decks take a theme like slides do, its Uni Bremen
-    palette becomes a VideoTheme (e.g. VideoTheme.uni_bremen()) so a video can match a lecture,
-    and the hex enum goes. The deck''s rendered output must not change.
-
-    '
 - id: shared-typefaces
   title: One typeface model and font-file lookup
   track: shared-look
-  depends_on:
-  - shared-palette-and-theme
+  depends_on: []
   status: not started
   difficulty: intricate
   kind: maintenance
@@ -89,8 +72,7 @@ items:
 - id: pyramid-deck
   title: Render a MintoPyramid as a lecture deck
   track: deck-video-bridge
-  depends_on:
-  - shared-palette-and-theme
+  depends_on: []
   status: not started
   difficulty: design
   kind: feature
@@ -104,7 +86,6 @@ items:
   title: Turn a deck into a narrated video, its speaker notes as narration
   track: deck-video-bridge
   depends_on:
-  - shared-palette-and-theme
   - shared-typefaces
   status: not started
   difficulty: design
@@ -115,4 +96,4 @@ items:
     recording without describing it twice.
 
     '
-landed_item_count: 1
+landed_item_count: 2
