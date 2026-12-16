@@ -1,12 +1,12 @@
 ## shared-code-colouring (plan unify-slide-style-kit), cram2/krrollywood#10 (draft)
 
 Plan:
-- krrollywood.code lexes whole source of any language into lines of CodePiece; CodeLine and deck CodeBlock use it.
-- Token.color(theme=) is the one mapping; deck markup gets a code style per Token.
+- SourceCode lexes any language whole into lines of CodePiece; CodeLine and deck CodeBlock use it.
+- Token.color(theme=) is the one mapping; deck markup has a code style per Token (o, v, p added; f is CODE_CALL).
 - Decided: video mapping kept (deck code colours change); deck comments stay italic; Name.Variable is NAME.
 
 Done:
-- Branch and draft PR opened.
+- b7642ae: implementation; 291 tests pass, krrood check and skills check clean; example deck differs only in the code block on slide 8.
 
 Next:
-- Tests first, then code.py, markup.py, components.py; example-deck diff limited to code block colours.
+- Code review (medium --fix 10) running; commit and push its fixes, then the user's review.
