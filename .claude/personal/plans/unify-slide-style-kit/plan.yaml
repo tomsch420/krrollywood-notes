@@ -32,6 +32,9 @@ items:
 - id: pyramid-deck
   title: Render a MintoPyramid as a lecture deck
   track: deck-video-bridge
+  branch: claude/pyramid-deck
+  pull_request_number: 12
+  session: local Claude Code session
   depends_on: []
   status: in progress
   difficulty: design
