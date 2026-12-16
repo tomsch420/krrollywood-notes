@@ -32,8 +32,11 @@ items:
 - id: shared-code-colouring
   title: One pygments-based code colouring for deck CodeBlocks and video code
   track: shared-text
+  branch: claude/shared-code-colouring
+  pull_request_number: 10
+  session: local Claude Code session (no URL)
   depends_on: []
-  status: not started
+  status: in progress
   difficulty: intricate
   kind: maintenance
   notes: 'deck.components.CodeBlock and krrollywood.code (Token, CodePiece, CodeLine, CodeTypesetting
