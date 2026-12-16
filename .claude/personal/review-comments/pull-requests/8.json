@@ -1,10 +1,10 @@
 {
   "number": 8,
-  "read_at": "2026-12-15T20:21:44.713361Z",
+  "read_at": "2026-12-16T10:10:51.982152Z",
   "threads": {
     "4932761168": {
       "id": "PRRT_kwDOVSRFks7EgcwL",
-      "isResolved": false,
+      "isResolved": true,
       "isOutdated": true,
       "path": "src/krrollywood/deck/deck.py",
       "line": null,
@@ -33,7 +33,7 @@
     },
     "4932779119": {
       "id": "PRRT_kwDOVSRFks7EgfWa",
-      "isResolved": false,
+      "isResolved": true,
       "isOutdated": true,
       "path": "src/krrollywood/theme.py",
       "line": null,
