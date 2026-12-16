@@ -29,22 +29,6 @@ tracks:
   name: Decks and videos from one source
   wave: bridge
 items:
-- id: shared-code-colouring
-  title: One pygments-based code colouring for deck CodeBlocks and video code
-  track: shared-text
-  branch: claude/shared-code-colouring
-  pull_request_number: 10
-  session: local Claude Code session (no URL)
-  depends_on: []
-  status: in progress
-  difficulty: intricate
-  kind: maintenance
-  notes: 'deck.components.CodeBlock and krrollywood.code (Token, CodePiece, CodeLine, CodeTypesetting
-    with the theme''s SyntaxColors) each cut code with pygments. Keep one tokenisation and
-    one mapping of token kinds to SyntaxColors; CodeBlock draws its pieces from it. Coordinate
-    with shared-palette-and-theme on where SyntaxColors lives.
-
-    '
 - id: shared-formula-typesetting
   title: One cached LaTeX formula typesetter for decks, slides and Manim scenes
   track: shared-text
@@ -85,4 +69,4 @@ items:
     recording without describing it twice.
 
     '
-landed_item_count: 3
+landed_item_count: 4
