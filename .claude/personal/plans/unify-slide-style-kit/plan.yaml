@@ -33,7 +33,7 @@ items:
   title: Render a MintoPyramid as a lecture deck
   track: deck-video-bridge
   depends_on: []
-  status: not started
+  status: in progress
   difficulty: design
   kind: feature
   notes: 'A deck look for pyramid_storyboard''s PyramidNarrative: the same scenes in reading
