@@ -1,14 +1,12 @@
 ## shared-typefaces (plan unify-slide-style-kit), cram2/krrollywood#9 (draft)
 
 Plan:
-- lettering: FontVariant, FontFamily/PredefinedFontFamily, Font, FontRole, Typeface/PredefinedTypeface (DEJAVU, LIBERATION), FontFace = role + variant.
-- lettering.FontFiles: one lookup by file name: KRROLLYWOOD_FONTS dirs, then matplotlib's fonts, then the system dirs; MissingFontFile in krrollywood.exceptions.
-- environment.EnvironmentVariable (moved from cache) gains FONT_DIRECTORIES; SLIDEKIT_* gone.
-- DeckTheme.typeface (LIBERATION); PDF registers it with the same names; .pptx names installed fonts as before.
-- Verify: tests first; example deck .pptx XML identical and PDF pages pixel-identical to main 1fc64c2; video text pixels identical.
+- lettering: one typeface model (FontVariant, FontFamily, Font, FontRole, FontFace, Typeface, PredefinedTypeface DEJAVU/LIBERATION); DeckTheme.typeface.
+- lettering.FontFiles: one lookup by file name: KRROLLYWOOD_FONTS, then matplotlib's fonts, then system dirs.
 
 Done:
-- Bootstrap; draft PR #9. Measured: deck symbol font from matplotlib's DejaVu 2.35 instead of system 2.37 leaves all 9 example PDF pages pixel-identical.
+- 9273a3a: implemented; 278 tests pass, krrood check --all-lines clean; example deck .pptx identical, PDF pages pixel-identical to main 1fc64c2; 27 video text frames byte-identical. Deck symbol font now matplotlib's DejaVu 2.35 (flagged in PR).
 
 Next:
-- Tests, then lettering and FontFiles.
+- /code-review medium --fix 9 running; commit and push its fixes, check CI.
+- Open for the user: should PredefinedVideoTheme.UNI_BREMEN take LIBERATION?
