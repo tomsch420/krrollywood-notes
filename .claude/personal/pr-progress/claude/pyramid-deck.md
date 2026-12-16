@@ -4,11 +4,11 @@ Plan:
 - PyramidPresentation[Part] holds the reading-order walk; PyramidLook is its Video case.
 - krrollywood.deck.pyramid.PyramidDeckLook: question titles, point and rows, lines as notes, exhibits as cached pictures.
 - Skill offers a deck; example_deck.py explains the Minto pyramid.
-- Decided: deck.example unchanged; three footer sections; example_deck.pdf committed as a preview, not the .pptx.
+- Decided: deck.example unchanged; three footer sections; example_deck.pdf committed as a preview.
 
 Done:
-- b6460f2 walk refactor (video scenes unchanged); e97d7a7 deck look, example, skill, README.
-- 315 tests pass, krrood check --all-lines and skills --check clean.
+- b6460f2 walk, e97d7a7 deck look/example/skill, fba217f review fixes (crowded slides fit; only deck-only files run unasked).
+- 317 tests pass, checks clean, merge probe CLEAN at fba217f into main aa54834.
 
 Next:
-- /code-review medium --fix 12 is running; commit and push its fixes, update the PR description.
+- Read CI at fba217f; the user's review. Stays a draft until they mark it ready.
