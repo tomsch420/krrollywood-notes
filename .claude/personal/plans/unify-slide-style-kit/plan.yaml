@@ -29,23 +29,6 @@ tracks:
   name: Decks and videos from one source
   wave: bridge
 items:
-- id: shared-formula-typesetting
-  title: One cached LaTeX formula typesetter for decks, slides and Manim scenes
-  track: shared-text
-  branch: claude/shared-formula-typesetting
-  pull_request_number: 11
-  session: local Claude Code session on ai-0003e
-  depends_on: []
-  status: in progress
-  difficulty: design
-  kind: feature
-  notes: 'deck.formulas.FormulaTypesetter (latex to DVI, dvisvgm to SVG, dvipng to PNG, cached
-    in ~/.cache/slide_style_kit/formulas) moves under krrollywood''s SceneCache root (KRROLLYWOOD_CACHE)
-    and also serves video slides (a formula as a frame) and a ManimFormula builder, drawn
-    in the theme''s colours. Missing LaTeX raises MissingLatexTool; its tests skip without
-    TeX.
-
-    '
 - id: pyramid-deck
   title: Render a MintoPyramid as a lecture deck
   track: deck-video-bridge
@@ -72,4 +55,4 @@ items:
     recording without describing it twice.
 
     '
-landed_item_count: 4
+landed_item_count: 5
