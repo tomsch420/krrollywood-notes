@@ -29,22 +29,6 @@ tracks:
   name: Decks and videos from one source
   wave: bridge
 items:
-- id: pyramid-deck
-  title: Render a MintoPyramid as a lecture deck
-  track: deck-video-bridge
-  branch: claude/pyramid-deck
-  pull_request_number: 12
-  session: local Claude Code session
-  depends_on: []
-  status: in progress
-  difficulty: design
-  kind: feature
-  notes: 'A deck look for pyramid_storyboard''s PyramidNarrative: the same scenes in reading
-    order as deck slides (introduction, answer and key line, groupings, evidence, recap),
-    each idea''s lines as speaker notes, labels from PyramidWording. The pyramid-video skill
-    then offers a deck (.pptx/.pdf) besides a video.
-
-    '
 - id: narrated-deck
   title: Turn a deck into a narrated video, its speaker notes as narration
   track: deck-video-bridge
@@ -58,4 +42,4 @@ items:
     recording without describing it twice.
 
     '
-landed_item_count: 5
+landed_item_count: 6
