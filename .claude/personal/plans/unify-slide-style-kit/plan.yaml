@@ -32,8 +32,11 @@ items:
 - id: narrated-deck
   title: Turn a deck into a narrated video, its speaker notes as narration
   track: deck-video-bridge
+  branch: claude/narrated-deck
+  pull_request_number: 13
+  session: local session 00466b30-c95f-4d65-8814-4b4feccac22b
   depends_on: []
-  status: not started
+  status: in progress
   difficulty: design
   kind: feature
   notes: 'A Storyboard from a Deck: each slide rendered to a picture (from the PDF renderer)
