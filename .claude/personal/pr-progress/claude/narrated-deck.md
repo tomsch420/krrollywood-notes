@@ -3,11 +3,11 @@
 Plan:
 - krrollywood.deck.narrated.NarratedDeck: PDF pages rasterised with pypdfium2 (deck extra) and held as DeckPage scenes.
 - Notes are split on blank lines into lines, without the to-do; a slide without notes is a silent scene.
-- A slide's videos play in their poster's place; the page is fitted into the stage above the subtitles.
-- Tests first in test/deck/test_narrated.py, plus a PyramidDeckLook round trip; README section.
+- Decided: videos play in their poster's place; the page is fitted above the subtitles; the to-do note is left off the page.
 
 Done:
-- Bootstrapped 6319911, draft PR #13 opened, item recorded in progress.
+- 3ec23f6 module, tests, README; 8ecf9b0 review fixes (movie read once, clipped to frame, no to-do note).
+- 325 tests pass, checks clean, merge probe CLEAN at 8ecf9b0 into main f2550d9.
 
 Next:
-- Write the tests, then the module, the dependency and the README.
+- Read CI at 8ecf9b0; the user's review. Stays a draft until they mark it ready.
