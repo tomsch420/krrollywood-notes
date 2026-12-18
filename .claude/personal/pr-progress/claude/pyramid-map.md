@@ -1,13 +1,12 @@
-## pyramid-map, (no pull request yet)
+## pyramid-map, cram2/krrollywood#15
 
 Plan:
-- PyramidMap: a small tree of the whole pyramid in a corner of every scene, lighting what the scene says and what was told before.
-- Each presented part carries its focus; PyramidNarrative pastes the map over every scene, exhibits included, when the look has one.
-- Both looks leave the map's corner clear; the animated recap's closing line is fitted to the frame (it overflowed).
-- Tests, README, krrood check; re-render the PR 1266 video with the map.
+- PyramidMap in a corner of every pyramid scene, lit by each part's PyramidFocus; looks keep clear of it.
+- Fit the animated recap's closing line to the frame.
 
 Done:
-- Nothing yet.
+- a792f8c: map, focus, both looks, recap fit, README and skill. 335 tests pass, krrood check --all-lines and krrood skills --check clean at a792f8c. PR 1266 explainer re-rendered with the map (/home/tom_sch/videos/pr-1266-mixed-sum-product-networks).
 
 Next:
-- Write pyramid_map.py and the focus on PresentedPart.
+- Read CI at a792f8c; the user's review.
+- Maybe later: lay 4-5 cards out around the map rather than below it, as they shrink by about a sixth.
